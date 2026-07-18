@@ -368,7 +368,7 @@
 <section class="peca" id="vela">
   <div class="wrap peca-grid">
     <div class="fig">
-      <img class="fig-foto" src="https://dcdn-us.mitiendanube.com/stores/003/946/250/products/studiomeevescentedcandlecabaneleathercedar-8e57ce199fd02b439217775111154649-640-0.webp" alt="Vela aromática Meeve Cabane 190g com pavio de madeira" loading="lazy">
+      <img class="fig-foto" src="https://acdn-us.mitiendanube.com/stores/003/946/250/products/studiomeevescentedcandleravinbergamotmoscowmule-7b9f537c443eff7efa17775110154892-640-0.webp" alt="Vela aromática Meeve Ravin 190g com pavio de madeira" loading="lazy">
       <div class="fig-diagrama" aria-hidden="true">
         <svg viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
           <g class="flame">
@@ -550,7 +550,7 @@
                 <a class="btn line" href="LINK_SCENT_MATCH">Descobrir meu aroma</a>
               </div>
             </div>
-            <img class="res-foto" src="https://dcdn-us.mitiendanube.com/stores/003/946/250/products/studiomeevescentedcandlecabaneleathercedar-8e57ce199fd02b439217775111154649-640-0.webp" alt="Vela aromática Meeve Cabane" loading="lazy">
+            <img class="res-foto" src="https://acdn-us.mitiendanube.com/stores/003/946/250/products/studiomeevescentedcandleravinbergamotmoscowmule-7b9f537c443eff7efa17775110154892-640-0.webp" alt="Vela aromática Meeve Ravin" loading="lazy">
           </div>
         </div>
         <button class="refazer">refazer as perguntas</button>
@@ -681,6 +681,45 @@
       document.getElementById("decisor").scrollIntoView({ behavior:"smooth" });
     })
   );
+</script>
+
+<!-- ============================================
+     AUTO-RESIZE (avisa o parent/Nuvemshop da altura real)
+     Fonte da mensagem: "como-escolher-peca"
+     ============================================ -->
+<script>
+  (function() {
+    function enviaAltura() {
+      var altura = Math.max(
+        document.documentElement.scrollHeight,
+        document.body.scrollHeight
+      );
+      window.parent.postMessage(
+        { source: "como-escolher-peca", type: "meeve-resize", height: altura },
+        "*"
+      );
+    }
+
+    window.addEventListener("load", enviaAltura);
+
+    // Reage a qualquer mudança de layout (quiz mudando de pergunta/resultado, imagens carregando, etc.)
+    if (window.ResizeObserver) {
+      new ResizeObserver(enviaAltura).observe(document.body);
+    }
+
+    // Rede de segurança: alguns navegadores demoram a disparar load/resize (fontes, imagens)
+    var tentativas = 0;
+    var intervalo = setInterval(function() {
+      enviaAltura();
+      tentativas++;
+      if (tentativas > 12) clearInterval(intervalo);
+    }, 300);
+
+    // Cobre cliques no decisor (avança pergunta, mostra resultado, refazer)
+    document.addEventListener("click", function() {
+      setTimeout(enviaAltura, 260);
+    });
+  })();
 </script>
 
 </body>
